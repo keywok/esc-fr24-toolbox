@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         esc's FR24 Toolbox
 // @namespace    https://github.com/keywok/esc-fr24-toolbox
-// @version      3.5
+// @version      3.6
 // @description  Flightradar24 helpers: colour-codes aircraft on the map by your filters, and brings back each flight's status on aircraft history pages.
 // @match        https://www.flightradar24.com/*
 // @icon         data:image/png;base64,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
@@ -45,16 +45,16 @@ function colours(word) {
 function paint(box) {
   const c = colours(pageWord(box.textContent));
   box.style.background = c.bg;
+  box.style.borderRadius = "9999px"; // FR24 draws some pills (diverted) square; every Status pill reads as one shape
   for (const s of box.querySelectorAll("span")) {
     if (s.getAttribute("aria-hidden") === "true") s.style.background = c.dot;
     else s.style.color = c.text;
   }
 }
 
-// {hex flight id: status} of a flight/list.json answer. Unflown flights share an empty or repeated id, so an id that
-// appears twice maps to nothing rather than to whichever flight came last.
-function index(rows) {
-  const by = {};
+// {hex flight id: status} of flight/list.json answers, `rows` added to `by`. Unflown flights share an empty or repeated
+// id, so an id that appears twice maps to nothing rather than to whichever flight came last.
+function index(rows, by = {}) {
   for (const a of rows) {
     const id = a.identification && a.identification.id;
     if (id) by[id] = id in by ? null : a.status;
@@ -77,21 +77,60 @@ function pill(status) {
   return box;
 }
 
-let reg = "";
-let byId = null;
+// The logged-in user's FR24 token, the _frPl cookie; "" when logged out.
+function token(cookie) {
+  return (cookie.match(/(?:^|;\s*)_frPl=([^;]*)/) || [])[1] || "";
+}
 
+// The query for the flights after flight/list.json answer `res` to query `q`, `tail` the oldest flight answered so
+// far; null when there are none. FR24 pages its recent flights by &page= until a page comes back empty; older ones
+// only by a flight's departure and id (it ignores a &timestamp= from the last month or so).
+function older(q, res, tail) {
+  const rows = res.data || [];
+  const more = !!(res.page && res.page.more);
+  const n = +(q.match(/^&page=(\d+)$/) || [])[1];
+  if (n && rows.length) return more ? `&page=${n + 1}` : null;
+  if (!tail || !(n || (rows.length && more))) return null;
+  return `&timestamp=${tail.time.scheduled.departure}&olderThenFlightId=${tail.identification.id}`;
+}
+
+// The last of rows that has an id and a departure, the flight older ones are asked from.
+function oldest(rows) {
+  return rows.filter((a) => a.identification && a.identification.id && a.time && a.time.scheduled &&
+    a.time.scheduled.departure).at(-1);
+}
+
+const PAGES = 10; // shortcut: 10 asks a page view (some 900 flights back) spares FR24's rate limit; raise it if older rows come up empty
+
+let reg = "";
+let byId = null; // null until the first answer
+let next = "&page=1"; // the query for the next 100 flights; null when there are no more
+let tail = null; // the oldest flight answered so far
+let asked = 0;
+let busy = false;
+
+// Adds the next 100 flights of r to byId.
 async function load(r) {
-  reg = r;
-  byId = null;
-  // Anonymous: FR24 answers the last 7 days of flights, older rows keep the page's own status.
+  busy = true;
+  // Logged in, the _frPl cookie as &token= opens the account's history; logged out, FR24 answers the last 7 days.
+  // Older rows keep the page's own status. (The Pinia accessToken and credentials:"include" do not work here.)
+  const t = token(document.cookie);
   const url = `https://api.flightradar24.com/common/v1/flight/list.json?query=${encodeURIComponent(r)}` +
-    "&fetchBy=reg&limit=100&page=1";
+    "&fetchBy=reg&limit=100" + (next.startsWith("&page=") ? "" : "&page=1") + next + (t ? `&token=${t}` : "");
   try {
-    const got = index((await (await fetch(url)).json()).result.response.data || []);
-    if (reg === r) byId = got;
+    const res = (await (await fetch(url)).json()).result.response;
+    if (reg === r) {
+      const known = byId ? Object.keys(byId).length : 0;
+      byId = index(res.data || [], byId || {});
+      tail = oldest(res.data || []) || tail;
+      // an answer with nothing new would only be asked again
+      next = ++asked < PAGES && (Object.keys(byId).length > known || !(res.data || []).length) ? older(next, res, tail) : null;
+    }
   } catch (e) {
-    console.warn("FR24 Flight Status: no answer for", r, e); // one ask a registration a page view, no retry loop
+    console.warn("FR24 Flight Status: no answer for", r, e);
+    if (reg === r) next = null; // no retry loop
   }
+  busy = false;
   apply();
 }
 
@@ -99,14 +138,23 @@ function apply() {
   const m = location.pathname.match(/^\/data\/aircraft\/([^/]+)/);
   if (!m) return;
   const r = m[1].toLowerCase();
-  if (r !== reg) load(r);
+  if (r !== reg) {
+    reg = r;
+    byId = null;
+    next = "&page=1";
+    tail = null;
+    asked = 0;
+  }
+  let last = ""; // flight id of the bottom row, the oldest on screen
   // Wide layout only: a <table> of tr[data-flight-id]; the narrow layout's article cards are left alone.
   for (const row of document.querySelectorAll("tr[data-flight-id]")) {
     const heads = [...row.closest("table").querySelectorAll("th")].map((th) => th.textContent.trim());
     const cell = row.children[heads.indexOf("Status")];
     if (!cell) continue;
     const play = row.querySelector('a[href*="/data/playback/"]');
-    const status = byId && play && byId[play.pathname.split("/").pop()];
+    const id = play && play.pathname.split("/").pop();
+    if (id) last = id;
+    const status = byId && id && byId[id];
     let box = cell.querySelector(`[${MARK}]`);
     if (!box && status) {
       const page = cell.firstElementChild;
@@ -120,6 +168,8 @@ function apply() {
     box = box || cell.firstElementChild;
     if (box) paint(box);
   }
+  // Ask further back until the bottom row is answered: covers the first screen and each older page FR24 shows.
+  if (next !== null && !busy && (!byId || (last && !(last in byId)))) load(r);
 }
 
 // ===== Filter Colours (the map) =====
@@ -1130,6 +1180,23 @@ if (typeof document === "undefined") {
   assert.equal(by.a1.text, "Landed 10:00");
   assert.equal(by.b2, null, "an id seen three times still matches nothing");
   assert.ok(!("" in by), "an empty id is never a key");
+  const two = index([{ identification: { id: "c3" }, status: s("Landed") }], index([{ identification: { id: "a1" }, status: s("x") }]));
+  assert.ok("a1" in two && "c3" in two, "a later page adds to the earlier ones");
+  assert.equal(index([{ identification: { id: "a1" }, status: s("y") }], index([{ identification: { id: "a1" }, status: s("x") }])).a1, null, "an id repeated across pages matches nothing");
+  assert.equal(token("a=1; _frPl=abc.def; b=2"), "abc.def");
+  assert.equal(token("_frPl=x"), "x");
+  assert.equal(token("my_frPl=no; b=2"), "", "only the _frPl cookie itself");
+  assert.equal(token(""), "");
+  const flight = (id, ts) => ({ identification: { id }, time: { scheduled: { departure: ts } } });
+  const b = flight("b", 5);
+  const more = (data) => ({ data, page: { more: true } });
+  assert.equal(older("&page=1", more([flight("a", 9), b]), b), "&page=2", "recent flights page by number");
+  assert.equal(older("&page=1", { data: [b], page: { more: false } }, b), null, "FR24 says there are no more");
+  assert.equal(older("&page=2", { data: [] }, b), "&timestamp=5&olderThenFlightId=b", "an empty page goes on by departure");
+  assert.equal(older("&page=1", { data: [] }, null), null, "nothing answered at all");
+  assert.equal(older("&timestamp=9&olderThenFlightId=a", more([b]), b), "&timestamp=5&olderThenFlightId=b");
+  assert.equal(older("&timestamp=9&olderThenFlightId=a", { data: [] }, b), null, "the end of the history");
+  assert.equal(oldest([flight("a", 9), b, flight(null, 3), flight("c", null)]), b, "skips rows without id or departure");
   console.log("ok");
 } else if (location.pathname.startsWith("/data/")) {
   // shortcut: picked once per page load; FR24 loads the map and /data/ pages as separate pages today.

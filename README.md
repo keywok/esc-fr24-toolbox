@@ -94,8 +94,8 @@ Every status pill is coloured by its status:
 
 ### Limits
 
-- The call is anonymous, so FR24 answers the last 7 days of flights; older rows keep the page's own status.
-- Only the aircraft's newest 100 flights are asked for.
+- Logged out, FR24 answers only the last 7 days of flights. Logged in, the script sends your FR24 login with the call, so it reaches as far back as your account can see. Rows older than that keep the page's own status.
+- Flights are asked for 100 at a time, further back as older rows come into view, up to 10 asks a page view (some 900 flights back).
 - Flights that have not flown yet often have no flight id, so they keep the page's own status.
 - The narrow (phone-width) layout is left as it is.
 
