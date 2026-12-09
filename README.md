@@ -37,7 +37,7 @@ Before setting anything else up, open FR24's map settings and turn on:
 | FR24 setting | Required for |
 |---|---|
 | **Aircraft labels** on, with **Registration** ticked in its dropdown | Registration filters |
-| **Aircraft labels** on, with **Route** ticked in its dropdown | Airport filters, both origin and destination matching |
+| **Aircraft labels** on, with **Route** ticked in its dropdown | Airport and Country filters, by origin, destination or both |
 | **Aircraft labels** on, with **Type** ticked in its dropdown | Aircraft type filters (e.g. `C152`, `B738`) |
 | **Airline logos** (or show logo on hover) | Exact "painted as" airline matching; without it, "painted as" falls back to callsign matching |
 

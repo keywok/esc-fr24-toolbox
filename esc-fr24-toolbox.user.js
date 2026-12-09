@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         esc's FR24 Toolbox
 // @namespace    https://github.com/keywok/esc-fr24-toolbox
-// @version      3.6
+// @version      3.7
 // @description  Flightradar24 helpers: colour-codes aircraft on the map by your filters, and brings back each flight's status on aircraft history pages.
 // @match        https://www.flightradar24.com/*
 // @icon         data:image/png;base64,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
@@ -175,6 +175,28 @@ function apply() {
 // ===== Filter Colours (the map) =====
 // Settings live in this site's localStorage; the map code reads them straight from cfg.
 
+// FR24 route conditions: Airport (value = IATA code) and Country (value = FR24 countryId as a string),
+// direction 'in' (destination), 'both', or anything else (origin, as before 'both' was handled).
+const isRoute = (c) => c.type === 'Airport' || c.type === 'Country';
+const toDest  = (c) => isRoute(c) && (c.direction === 'in' || c.direction === 'both');
+
+// Altitude acts as a modifier (AND'd with the rest); all other condition types OR'd.
+// Route conditions become lookup sets per side: a filter can hold ~100 airports.
+function splitConditions(conditions) {
+  const m = { alt: [], dest: new Set(), origin: new Set(), destCountry: new Set(), originCountry: new Set(), rest: [] };
+  for (const c of conditions) {
+    if (c.type === 'Altitude') m.alt.push(c);
+    else if (isRoute(c)) {
+      const country = c.type === 'Country';
+      if (toDest(c)) (country ? m.destCountry : m.dest).add(c.value);
+      if (c.direction !== 'in') (country ? m.originCountry : m.origin).add(c.value);
+    }
+    else m.rest.push(c);
+  }
+  m.anyOther = m.dest.size + m.origin.size + m.destCountry.size + m.originCountry.size + m.rest.length > 0;
+  return m;
+}
+
 function filterColours() {
 
   // --- Settings ---
@@ -267,7 +289,6 @@ function filterColours() {
       case 'Registration': return ac.reg  === c.value;
       case 'Aircraft':     return ac.type === c.value;
       case 'Altitude':     return ac.alt  >= c.value[0] && ac.alt <= c.value[1];
-      case 'Airport':      return (c.direction === 'in' ? ac.dest : ac.origin) === c.value;
       case 'Airline':
         // 'painted' matches exactly via the livery id when FR24 supplies one (needs
         // airline logos or logo-on-hover enabled in FR24's map settings) and the
@@ -286,21 +307,11 @@ function filterColours() {
     }
   }
 
-  // Altitude acts as a modifier (AND'd with the rest); all other condition types OR'd.
-  // Airport conditions become two lookup sets (destinations, origins): a filter can hold ~100 airports.
-  function splitConditions(conditions) {
-    const m = { alt: [], dest: new Set(), origin: new Set(), rest: [] };
-    for (const c of conditions) {
-      if (c.type === 'Altitude') m.alt.push(c);
-      else if (c.type === 'Airport') (c.direction === 'in' ? m.dest : m.origin).add(c.value);
-      else m.rest.push(c);
-    }
-    m.anyOther = m.dest.size + m.origin.size + m.rest.length > 0;
-    return m;
-  }
   function matchesFilter(ac, m) {
     if (m.alt.length && !m.alt.some(c => matchesCond(ac, c))) return false;
-    return !m.anyOther || m.dest.has(ac.dest) || m.origin.has(ac.origin) || m.rest.some(c => matchesCond(ac, c));
+    return !m.anyOther || m.dest.has(ac.dest) || m.origin.has(ac.origin) ||
+      m.destCountry.has(countryOf.get(ac.dest)) || m.originCountry.has(countryOf.get(ac.origin)) ||
+      m.rest.some(c => matchesCond(ac, c));
   }
 
   // Vue wraps store state in tracking proxies; reading through them for every aircraft is slow, so read the
@@ -333,11 +344,11 @@ function filterColours() {
       .filter(f => f.enabled && filterColorMap[f.id])
       .sort((a, b) => {
         // First match wins in the loop below, so highest priority sorts FIRST:
-        // destination (Airport direction:in), then reg, then everything else.
+        // destination (Airport or Country, direction in or both), then reg, then everything else.
         // (Was ascending, which inverted the documented priority: a reg filter
         // stole the match from a destination filter. Fixed 2026-07-16.)
         function prio(f) {
-          if (f.conditions.some(c => c.type === 'Airport' && c.direction === 'in')) return 2;
+          if (f.conditions.some(toDest)) return 2;
           if (f.conditions.some(c => c.type === 'Registration')) return 1;
           return 0;
         }
@@ -631,6 +642,7 @@ function filterColours() {
   const airportDots  = new Map(); // iata → {lat, lng, country}, for filterAirportCodes
   const claimedDots  = new Map(); // iata → {lat, lng}, for cfg.claimedAirports
   const apMarkers    = new Map(); // iata → div element
+  const countryOf    = new Map(); // iata → FR24 countryId as a string, for Country conditions
   let   apStoreRef   = null;
 
   // Airport store shape varies across FR24 builds; probe the known keys.
@@ -653,9 +665,11 @@ function filterColours() {
     if (!data) return;
     airportDots.clear();
     claimedDots.clear();
+    countryOf.clear();
     const claimed = new Set(cfg.claimedAirports);
     for (const ap of Array.isArray(data) ? data : Object.values(data)) {
       const { code, lat, lng } = airportEntry(ap);
+      if (code && ap.countryId != null) countryOf.set(code, String(ap.countryId));
       if (!code || lat == null || lng == null) continue;
       if (filterAirportCodes.has(code)) airportDots.set(code, { lat, lng, country: ap.country });
       if (claimed.has(code)) claimedDots.set(code, { lat, lng });
@@ -1197,6 +1211,19 @@ if (typeof document === "undefined") {
   assert.equal(older("&timestamp=9&olderThenFlightId=a", more([b]), b), "&timestamp=5&olderThenFlightId=b");
   assert.equal(older("&timestamp=9&olderThenFlightId=a", { data: [] }, b), null, "the end of the history");
   assert.equal(oldest([flight("a", 9), b, flight(null, 3), flight("c", null)]), b, "skips rows without id or departure");
+  const m = splitConditions([
+    { type: "Country", value: "32", direction: "both" },
+    { type: "Country", value: "7", direction: "in" },
+    { type: "Airport", value: "JFK", direction: "in" },
+    { type: "Airport", value: "LHR", direction: "both" },
+    { type: "Airport", value: "ORD", direction: "out" },
+  ]);
+  assert.deepEqual([...m.destCountry], ["32", "7"], "country in and both match the destination");
+  assert.deepEqual([...m.originCountry], ["32"], "country both matches the origin too");
+  assert.deepEqual([...m.dest], ["JFK", "LHR"]);
+  assert.deepEqual([...m.origin], ["LHR", "ORD"], "airport both matches the origin too");
+  assert.ok(m.anyOther && !m.rest.length);
+  assert.ok(!splitConditions([{ type: "Altitude", value: [0, 1] }]).anyOther, "altitude alone colours everything in range");
   console.log("ok");
 } else if (location.pathname.startsWith("/data/")) {
   // shortcut: picked once per page load; FR24 loads the map and /data/ pages as separate pages today.
