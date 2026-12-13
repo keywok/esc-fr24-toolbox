@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         esc's FR24 Toolbox
 // @namespace    https://github.com/keywok/esc-fr24-toolbox
-// @version      3.7
+// @version      3.8
 // @description  Flightradar24 helpers: colour-codes aircraft on the map by your filters, and brings back each flight's status on aircraft history pages.
 // @match        https://www.flightradar24.com/*
 // @icon         data:image/png;base64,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
@@ -35,15 +35,56 @@ function pageWord(text) {
   return w === "est" ? "estimated" : w;
 }
 
-// {bg, dot, text} of a pill with status word `word`, on FR24's light page.
-function colours(word) {
+// {bg, dot, text} of a pill with status word `word`, on FR24's light page, or its dark one when `dark`.
+function colours(word, dark) {
   if (word === "scheduled") return { bg: SCHEDULED, dot: "#fff", text: "#fff" };
   const c = HUE[word] || "#abb2bf";
+  if (dark) return { bg: `color-mix(in srgb, ${c} 22%, #2e2d2d)`, dot: c, text: `color-mix(in srgb, ${c} 60%, white)` };
   return { bg: `color-mix(in srgb, ${c} 22%, white)`, dot: c, text: `color-mix(in srgb, ${c} 60%, black)` };
 }
 
+// ===== Dark page (/data/aircraft/<reg>, off by default) =====
+// FR24 ships a full dark theme for these pages, a .dark class on <html> that its own code never sets; this sets it.
+const DARK_KEY = "escDarkPages";
+const darkOn = () => localStorage.getItem(DARK_KEY) === "1" && location.pathname.startsWith("/data/aircraft/");
+// Only touches the class when it is wrong: an unchanged write would still wake the observer that calls this.
+function syncDark() {
+  const h = document.documentElement;
+  if (h.classList.contains("dark") !== darkOn()) h.classList.toggle("dark", darkOn());
+}
+// FR24's dark theme misses one thing: rows hover to a fixed pale yellow, under white text.
+const DARK_CSS = ".dark .hover\\:bg-core-yellow-50:hover { background-color: color-mix(in srgb, #f8c023 12%, #2e2d2d) !important; }";
+const MOON = '<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M24.5 17.5A10 10 0 1 1 12.5 5.5a8 8 0 0 0 12 12Z"/>';
+const SUN = '<circle cx="15" cy="15" r="5" stroke="currentColor" stroke-width="1.2"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.2" d="M15 3v3m0 18v3M3 15h3m18 0h3M6.5 6.5l2.1 2.1m12.8 12.8 2.1 2.1m0-17-2.1 2.1M8.6 21.4l-2.1 2.1"/>';
+
+// The Dark/Light button, first in FR24's Settings/Share row and dressed as Share, so it reads as FR24's own.
+function darkButton() {
+  const share = document.querySelector('button[aria-label="Share"]');
+  const row = share && share.parentElement;
+  if (!row) return;
+  let btn = row.querySelector("[data-esc-dark]");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = share.className;
+    btn.setAttribute("data-esc-dark", "");
+    btn.addEventListener("click", () => {
+      localStorage.setItem(DARK_KEY, darkOn() ? "0" : "1");
+      syncDark();
+      apply();
+    });
+    row.prepend(btn);
+  }
+  const label = darkOn() ? "Light" : "Dark";
+  if (btn.getAttribute("aria-label") === label) return; // unchanged: rewriting it would wake the page observer again
+  btn.setAttribute("aria-label", label);
+  btn.title = darkOn() ? "Back to FR24's light page" : "FR24's dark theme on this page (esc's FR24 Toolbox)";
+  btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="non-scaling-stroke size-xl shrink-0" aria-hidden="true">${darkOn() ? SUN : MOON}</svg>` +
+    `<span aria-hidden="true" class="hidden whitespace-nowrap lg:inline">${label}</span>`;
+}
+
 function paint(box) {
-  const c = colours(pageWord(box.textContent));
+  const c = colours(pageWord(box.textContent), document.documentElement.classList.contains("dark"));
   box.style.background = c.bg;
   box.style.borderRadius = "9999px"; // FR24 draws some pills (diverted) square; every Status pill reads as one shape
   for (const s of box.querySelectorAll("span")) {
@@ -137,6 +178,7 @@ async function load(r) {
 function apply() {
   const m = location.pathname.match(/^\/data\/aircraft\/([^/]+)/);
   if (!m) return;
+  darkButton();
   const r = m[1].toLowerCase();
   if (r !== reg) {
     reg = r;
@@ -1183,6 +1225,9 @@ if (typeof document === "undefined") {
   assert.equal(colours("unknown").dot, "#abb2bf");
   const fills = ["landed", "estimated", "delayed", "diverted", "canceled", "unknown", "x"].map((w) => colours(w).bg);
   assert.ok(!fills.includes(colours("scheduled").bg), "scheduled's fill is its own");
+  assert.notEqual(colours("landed", true).bg, colours("landed").bg, "dark pills tint against the dark card");
+  assert.equal(colours("landed", true).dot, colours("landed").dot, "the dot keeps its hue");
+  assert.deepEqual(colours("scheduled", true), colours("scheduled"), "scheduled is already a solid fill");
   const s = (t) => ({ text: t });
   const by = index([
     { identification: { id: "a1" }, status: s("Landed 10:00") },
@@ -1226,6 +1271,12 @@ if (typeof document === "undefined") {
   assert.ok(!splitConditions([{ type: "Altitude", value: [0, 1] }]).anyOther, "altitude alone colours everything in range");
   console.log("ok");
 } else if (location.pathname.startsWith("/data/")) {
+  // Set before FR24 draws anything, so a dark page never flashes white; re-set if FR24's code rewrites <html>'s class.
+  const style = document.createElement("style");
+  style.textContent = DARK_CSS;
+  document.documentElement.append(style);
+  syncDark();
+  new MutationObserver(syncDark).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   // shortcut: picked once per page load; FR24 loads the map and /data/ pages as separate pages today.
   const start = () => {
     let timer;

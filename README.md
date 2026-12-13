@@ -3,7 +3,7 @@
 One userscript with two helpers for [Flightradar24](https://www.flightradar24.com):
 
 - **[Filter Colours](#filter-colours)**: on the map, colour-codes aircraft by your FR24 filters and marks the airports in them, so you can see which filter an aircraft belongs to without turning filters on one at a time.
-- **[Flight Status](#flight-status)**: on aircraft history pages, fills in and colours the Status column.
+- **[Flight Status](#flight-status)**: on aircraft history pages, fills in and colours the Status column, with an optional dark page.
 
 Both are display-only: they never create, change or delete anything on FR24. Besides reading the page, they make read-only requests to FR24's filter and airline lists (to keep up with changes you make in FR24) and, on aircraft history pages, to its flight list.
 
@@ -91,6 +91,10 @@ Every status pill is coloured by its status:
 | Estimated, Delayed | orange |
 | Diverted, Canceled | red |
 | Unknown | grey |
+
+### Dark page
+
+A **Dark** button next to FR24's Settings and Share buttons switches the aircraft history page to FR24's own dark theme, which ships with the site but is never turned on. It is off until you press it; the browser remembers your choice for every aircraft page, and **Light** switches back.
 
 ### Limits
 
