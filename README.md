@@ -94,13 +94,16 @@ Every status pill is coloured by its status:
 
 ### Hidden airports
 
-FR24 leaves some airports off its map, such as Old Harbor's seaplane base (OLH) in Alaska. The redesigned page shows a dash for them in the From and To columns, although FR24's flight list still names them. The script writes them back in: flag, city and codes, like the other airports but as plain text, because FR24 has no page for them to link to. Hover over one for the airport's full name.
+FR24 leaves some airports off its map, such as Old Harbor's seaplane base (OLH) in Alaska. The redesigned page shows a dash for them under From and To. It also gives that end of the flight in UTC, even with FR24's times set to Local, because it doesn't know the airport's time zone.
+
+FR24's flight list still names these airports, so the script puts them back into the page: flag, city and codes, with departure, arrival and landing times in the airport's local time. They look like the other airports but are plain text, because FR24 has no page for them to link to. This works in the table and in the cards of the narrow (phone-width) layout.
 
 ### Switching either off
 
 Statuses and hidden airports are both on by default. To switch either off, open the settings panel on the map (the **raven button**, see [Setup](#setup)) and go to the **Flight history** tab. Aircraft pages that are already open change when you reload them.
 
 - With statuses off, the Status column stays as FR24 draws it, colours included.
+- With hidden airports off, the times at those airports go back to UTC too.
 - With both off, the script doesn't ask FR24's flight list at all.
 
 ### Dark page
@@ -113,7 +116,7 @@ A **Dark** button next to FR24's Settings and Share buttons switches the aircraf
 - Flights are asked for 100 at a time, further back as older rows come into view, up to 10 asks a page view (some 900 flights back).
 - Flights that have not flown yet often have no flight id, so they keep the page's own status and airports.
 - A dash stays where FR24's flight list has no airport either.
-- The narrow (phone-width) layout is left as it is.
+- In the narrow (phone-width) layout, statuses are left as FR24 draws them.
 
 ---
 

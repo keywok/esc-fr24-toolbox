@@ -125,52 +125,46 @@ function pill(status) {
 }
 
 // ----- Hidden Airports -----
-// FR24 keeps some airports off its map (OLH, a seaplane base in Alaska). The page has a dash for them in From and To;
-// flight/list.json still names them.
-const AIRPORT_MARK = "data-fr24-hidden-airport";
+// FR24 keeps some airports off its map (OLH, a seaplane base in Alaska). flight/list.json still names them, but the
+// page's own flights have null there: a dash in From or To, and that end's times in UTC for want of a time zone.
+// Put into the page's flights, FR24's app draws the airport and its times itself, in the table and in the narrow
+// layout's cards, by the reader's own time settings.
 
-// FR24's own flag file for a country name.
-function flagUrl(country) {
-  return `/assets/images/general/flags-small/${country.toLowerCase().replace(/\s+/g, "-").replace(/[()',]/g, "")}.svg`;
-}
-
-// Airport `a` of flight/list.json, drawn as FR24 draws the others, but not as a link: a hidden airport has no page.
-function airport(a) {
-  const add = (parent, tag, className, text = "") => {
-    const el = document.createElement(tag);
-    el.className = className;
-    el.textContent = text;
-    parent.append(el);
-    return el;
+// Airport `a` of flight/list.json the way the page's flights have it. No slug: a hidden airport has no page of its own,
+// and FR24 draws an airport without a slug as text instead of a link.
+function pageAirport(a) {
+  return {
+    id: a.id,
+    slug: null,
+    name: a.name,
+    city: a.position?.region?.city || null,
+    iata: a.code?.iata || null,
+    icao: a.code?.icao || null,
+    countryId: a.position?.country?.id ?? null,
+    countryName: a.position?.country?.name || null,
+    timezone: a.timezone?.name || null, // null reads as UTC; "" would throw in FR24's app
   };
-  const box = document.createElement("span");
-  box.className = "flex min-w-0 items-center gap-s";
-  box.setAttribute(AIRPORT_MARK, "");
-  box.title = `${a.name}, from FR24 flight/list.json`;
-  const country = a.position?.country?.name;
-  if (country) {
-    const flag = add(box, "img", "w-xl object-contain flag-outline hidden h-xl shrink-0 wide:block");
-    flag.alt = country;
-    flag.addEventListener("error", () => flag.remove());
-    flag.src = flagUrl(country);
-  }
-  add(box, "span", "min-w-0 truncate text-l2-strong text-semantic-text-primary", a.position?.region?.city || a.name);
-  const codes = add(box, "span", "hidden shrink-0 items-center gap-xs xl:flex");
-  for (const code of [a.code?.iata, a.code?.icao]) {
-    if (code) add(add(codes, "span", "inline-flex shrink-0 items-center justify-center whitespace-nowrap h-4 rounded px-1 text-tag border border-semantic-airport-border text-semantic-airport-text uppercase"), "span", "leading-none", code);
-  }
-  return box;
 }
 
-// Puts airport `a` over the dash in a From or To cell.
-function fillAirport(cell, a) {
-  const page = cell && cell.firstElementChild;
-  if (!page || !a) return;
-  const ours = cell.querySelector(`[${AIRPORT_MARK}]`);
-  if (!page.textContent.trim().startsWith("–")) ours?.remove(); // FR24 shows an airport here itself
-  else if (!ours) {
-    page.style.display = "none"; // hidden, not removed: the page's framework still owns that node
-    cell.append(airport(a));
+// The page's flights that lack an airport and that flight/list.json has not answered yet. Kept, because the page's data
+// only has the batch FR24 loaded last, while the table still shows the ones before it.
+const lacking = new Set();
+
+// Fills in the airports the page's flights lack. Changes each flight in place: FR24 stores the page's data in the
+// browser history, which refuses the proxies a rebuilt list would hold.
+function fillAirports() {
+  if (!fill.airports) return;
+  const page = document.querySelector("#app")?.__vue_app__?.config?.globalProperties?.$page;
+  for (const f of page?.props?.flights || []) {
+    if (f.flightId && !(f.origin && f.destination)) lacking.add(f);
+  }
+  for (const f of lacking) {
+    if (!byId || !(f.flightId in byId)) continue;
+    lacking.delete(f);
+    for (const end of ["origin", "destination"]) {
+      const a = !f[end] && byId[f.flightId]?.airport?.[end];
+      if (a) f[end] = pageAirport(a);
+    }
   }
 }
 
@@ -240,25 +234,22 @@ function apply() {
   if (r !== reg) {
     reg = r;
     byId = null;
+    lacking.clear();
     next = "&page=1";
     tail = null;
     asked = 0;
   }
+  fillAirports();
   let last = ""; // flight id of the bottom row, the oldest on screen
-  // Wide layout only: a <table> of tr[data-flight-id]; the narrow layout's article cards are left alone.
+  // Statuses in the wide layout only: a <table> of tr[data-flight-id]; the narrow layout's article cards keep FR24's.
   for (const row of document.querySelectorAll("tr[data-flight-id]")) {
     const heads = [...row.closest("table").querySelectorAll("th")].map((th) => th.textContent.trim());
     const play = row.querySelector('a[href*="/data/playback/"]');
     const id = play && play.pathname.split("/").pop();
     if (id) last = id;
-    const flight = byId && id && byId[id];
-    if (fill.airports && flight) {
-      fillAirport(row.children[heads.indexOf("From")], flight.airport?.origin);
-      fillAirport(row.children[heads.indexOf("To")], flight.airport?.destination);
-    }
     const cell = row.children[heads.indexOf("Status")];
     if (!fill.status || !cell) continue;
-    const status = flight && flight.status;
+    const status = byId && id && byId[id]?.status;
     let box = cell.querySelector(`[${MARK}]`);
     if (!box && status) {
       const page = cell.firstElementChild;
@@ -978,7 +969,7 @@ function filterColours() {
       </div>
       <div class="airport-setting">
         <input type="checkbox" id="hiddenAirports">
-        <label for="hiddenAirports">Show hidden airports in From and To</label>
+        <label for="hiddenAirports">Show hidden airports and their local times</label>
       </div>
       <p class="muted">Aircraft pages already open change when you reload them.</p>
     </div>
@@ -1323,8 +1314,11 @@ if (typeof document === "undefined") {
   const two = index([{ identification: { id: "c3" }, status: s("Landed") }], index([{ identification: { id: "a1" }, status: s("x") }]));
   assert.ok("a1" in two && "c3" in two, "a later page adds to the earlier ones");
   assert.equal(index([{ identification: { id: "a1" }, status: s("y") }], index([{ identification: { id: "a1" }, status: s("x") }])).a1, null, "an id repeated across pages matches nothing");
-  assert.equal(flagUrl("United States"), "/assets/images/general/flags-small/united-states.svg");
-  assert.equal(flagUrl("Cote d'Ivoire (Ivory Coast)"), "/assets/images/general/flags-small/cote-divoire-ivory-coast.svg");
+  const olh = pageAirport({ id: 7875, name: "Old Harbor Sea Plane Base", code: { iata: "OLH", icao: null },
+    position: { country: { name: "United States", id: 236 }, region: { city: "Old Harbor" } }, timezone: { name: "America/Anchorage" } });
+  assert.deepEqual([olh.city, olh.iata, olh.icao, olh.countryName, olh.timezone], ["Old Harbor", "OLH", null, "United States", "America/Anchorage"]);
+  assert.equal(olh.slug, null, "no link to a page that does not exist");
+  assert.equal(pageAirport({ id: 1, name: "x", timezone: { name: "" } }).timezone, null, "an empty time zone would break FR24's table");
   assert.equal(token("a=1; _frPl=abc.def; b=2"), "abc.def");
   assert.equal(token("_frPl=x"), "x");
   assert.equal(token("my_frPl=no; b=2"), "", "only the _frPl cookie itself");
@@ -1365,6 +1359,7 @@ if (typeof document === "undefined") {
     fill = { status: isOn(STATUS_KEY), airports: isOn(AIRPORTS_KEY) };
     let timer;
     new MutationObserver(() => {
+      fillAirports(); // not after the wait: FR24 refreshes its flights every minute, and the dash would flash up
       clearTimeout(timer);
       timer = setTimeout(apply, 300);
     }).observe(document.body, { childList: true, subtree: true });
