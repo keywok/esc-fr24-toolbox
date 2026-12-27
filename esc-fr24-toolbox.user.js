@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         esc's FR24 Toolbox
 // @namespace    https://github.com/keywok/esc-fr24-toolbox
-// @version      3.8
-// @description  Flightradar24 helpers: colour-codes aircraft on the map by your filters, and brings back each flight's status on aircraft history pages.
+// @version      3.9
+// @description  Flightradar24 helpers: colour-codes aircraft on the map by your filters, and brings back each flight's status and hidden airports on aircraft history pages.
 // @match        https://www.flightradar24.com/*
 // @icon         data:image/png;base64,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
 // @grant        none
@@ -13,15 +13,21 @@
 // @homepageURL  https://github.com/keywok/esc-fr24-toolbox
 // @supportURL   https://github.com/keywok/esc-fr24-toolbox/issues
 // ==/UserScript==
-// Two tools, picked by page: Flight Status on /data/ pages, Filter Colours everywhere else (the map).
+// Two tools, picked by page: Flight Status (with Hidden Airports) on /data/ pages, Filter Colours everywhere else (the map).
 // Runs in the page (not a sandbox) because Filter Colours hooks google.maps, FR24's Pinia stores and window.fetch.
 // Self-check: node esc-fr24-toolbox.user.js
 'use strict';
 
-// ===== Flight Status (/data/aircraft/<reg>) =====
+// ===== Flight Status and Hidden Airports (/data/aircraft/<reg>) =====
 
-// Writes FR24's flight/list.json status into the Status column of /data/aircraft/<reg>: into an empty cell, or over a
-// page pill whose word differs from the API's (the page's own status often stops at "estimated" on a landed leg).
+// Both fill in the page from FR24's flight/list.json, and each has a switch in the settings panel on the map. On unless
+// switched off there.
+const STATUS_KEY = "escFlightStatus";
+const AIRPORTS_KEY = "escHiddenAirports";
+const isOn = (key) => localStorage.getItem(key) !== "0";
+
+// Flight Status writes the flight's status into the Status column: into an empty cell, or over a page pill whose word
+// differs from the API's (the page's own status often stops at "estimated" on a landed leg).
 // Every Status pill, FR24's and ours, is coloured by its word.
 
 const MARK = "data-fr24-flight-status";
@@ -93,12 +99,12 @@ function paint(box) {
   }
 }
 
-// {hex flight id: status} of flight/list.json answers, `rows` added to `by`. Unflown flights share an empty or repeated
+// {hex flight id: flight} of flight/list.json answers, `rows` added to `by`. Unflown flights share an empty or repeated
 // id, so an id that appears twice maps to nothing rather than to whichever flight came last.
 function index(rows, by = {}) {
   for (const a of rows) {
     const id = a.identification && a.identification.id;
-    if (id) by[id] = id in by ? null : a.status;
+    if (id) by[id] = id in by ? null : a;
   }
   return by;
 }
@@ -116,6 +122,50 @@ function pill(status) {
   label.textContent = status.text;
   box.append(dot, label);
   return box;
+}
+
+// ----- Hidden Airports -----
+// FR24 keeps some airports off its map (OLH, a seaplane base in Alaska). flight/list.json still names them, but the
+// page's own flights have null there: a dash in From or To, and that end's times in UTC for want of a time zone.
+// Put into the page's flights, FR24's app draws the airport and its times itself, in the table and in the narrow
+// layout's cards, by the reader's own time settings.
+
+// Airport `a` of flight/list.json the way the page's flights have it. No slug: a hidden airport has no page of its own,
+// and FR24 draws an airport without a slug as text instead of a link.
+function pageAirport(a) {
+  return {
+    id: a.id,
+    slug: null,
+    name: a.name,
+    city: a.position?.region?.city || null,
+    iata: a.code?.iata || null,
+    icao: a.code?.icao || null,
+    countryId: a.position?.country?.id ?? null,
+    countryName: a.position?.country?.name || null,
+    timezone: a.timezone?.name || null, // null reads as UTC; "" would throw in FR24's app
+  };
+}
+
+// The page's flights that lack an airport and that flight/list.json has not answered yet. Kept, because the page's data
+// only has the batch FR24 loaded last, while the table still shows the ones before it.
+const lacking = new Set();
+
+// Fills in the airports the page's flights lack. Changes each flight in place: FR24 stores the page's data in the
+// browser history, which refuses the proxies a rebuilt list would hold.
+function fillAirports() {
+  if (!fill.airports) return;
+  const page = document.querySelector("#app")?.__vue_app__?.config?.globalProperties?.$page;
+  for (const f of page?.props?.flights || []) {
+    if (f.flightId && !(f.origin && f.destination)) lacking.add(f);
+  }
+  for (const f of lacking) {
+    if (!byId || !(f.flightId in byId)) continue;
+    lacking.delete(f);
+    for (const end of ["origin", "destination"]) {
+      const a = !f[end] && byId[f.flightId]?.airport?.[end];
+      if (a) f[end] = pageAirport(a);
+    }
+  }
 }
 
 // The logged-in user's FR24 token, the _frPl cookie; "" when logged out.
@@ -143,6 +193,7 @@ function oldest(rows) {
 
 const PAGES = 10; // shortcut: 10 asks a page view (some 900 flights back) spares FR24's rate limit; raise it if older rows come up empty
 
+let fill = {}; // {status, airports}: the two switches, read once so that a page keeps one look until it is reloaded
 let reg = "";
 let byId = null; // null until the first answer
 let next = "&page=1"; // the query for the next 100 flights; null when there are no more
@@ -183,20 +234,22 @@ function apply() {
   if (r !== reg) {
     reg = r;
     byId = null;
+    lacking.clear();
     next = "&page=1";
     tail = null;
     asked = 0;
   }
+  fillAirports();
   let last = ""; // flight id of the bottom row, the oldest on screen
-  // Wide layout only: a <table> of tr[data-flight-id]; the narrow layout's article cards are left alone.
+  // Statuses in the wide layout only: a <table> of tr[data-flight-id]; the narrow layout's article cards keep FR24's.
   for (const row of document.querySelectorAll("tr[data-flight-id]")) {
     const heads = [...row.closest("table").querySelectorAll("th")].map((th) => th.textContent.trim());
-    const cell = row.children[heads.indexOf("Status")];
-    if (!cell) continue;
     const play = row.querySelector('a[href*="/data/playback/"]');
     const id = play && play.pathname.split("/").pop();
     if (id) last = id;
-    const status = byId && id && byId[id];
+    const cell = row.children[heads.indexOf("Status")];
+    if (!fill.status || !cell) continue;
+    const status = byId && id && byId[id]?.status;
     let box = cell.querySelector(`[${MARK}]`);
     if (!box && status) {
       const page = cell.firstElementChild;
@@ -211,7 +264,7 @@ function apply() {
     if (box) paint(box);
   }
   // Ask further back until the bottom row is answered: covers the first screen and each older page FR24 shows.
-  if (next !== null && !busy && (!byId || (last && !(last in byId)))) load(r);
+  if ((fill.status || fill.airports) && next !== null && !busy && (!byId || (last && !(last in byId)))) load(r);
 }
 
 // ===== Filter Colours (the map) =====
@@ -817,14 +870,14 @@ function filterColours() {
            transition: opacity .18s ease-in, transform .18s ease-in, visibility 0s .18s; }
   .panel.open { opacity: 1; transform: none; visibility: visible; transition: opacity .22s ease-out, transform .22s ease-out; }
   .panel:focus { outline: none; }
-  #tab-filters:not([hidden]), #tab-airports:not([hidden]) { animation: tab-in .22s ease-out; }
+  #tab-filters:not([hidden]), #tab-airports:not([hidden]), #tab-history:not([hidden]) { animation: tab-in .22s ease-out; }
   @keyframes tab-in { from { opacity: 0; } }
   /* flow-root always: the ease's overflow:hidden otherwise stops the first heading's margin collapsing,
      so the content sat 12px low for the whole ease and jumped up when it ended */
   #tabBody { display: flow-root; }
-  #tab-filters > h3:first-child, #tab-airports > h3:first-child { margin-top: 0; }
+  #tab-filters > h3:first-child, #tab-airports > h3:first-child, #tab-history > h3:first-child { margin-top: 0; }
   #tabBody.sizing { overflow: hidden; transition: height .22s ease-out; }
-  @media (prefers-reduced-motion: reduce) { .panel, .panel.open { transition: none; } #tab-filters, #tab-airports { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .panel, .panel.open { transition: none; } #tab-filters, #tab-airports, #tab-history { animation: none !important; } }
   button:focus-visible { outline: 2px solid #06b; outline-offset: 2px; }
   h3 { margin: 12px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; opacity: .45; }
   .head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
@@ -877,6 +930,7 @@ function filterColours() {
     <div class="tabs">
       <button class="tab active" data-tab="filters">Filters</button>
       <button class="tab" data-tab="airports">Airports</button>
+      <button class="tab" data-tab="history">Flight history</button>
     </div>
     <div id="tabBody">
     <div id="tab-filters">
@@ -906,6 +960,18 @@ function filterColours() {
       </div>
       <div id="claimedList"></div>
       <button id="clearClaims" hidden>Clear all claimed airports</button>
+    </div>
+    <div id="tab-history" hidden>
+      <h3>Aircraft History Pages</h3>
+      <div class="airport-setting">
+        <input type="checkbox" id="flightStatus">
+        <label for="flightStatus">Fill in and colour flight statuses</label>
+      </div>
+      <div class="airport-setting">
+        <input type="checkbox" id="hiddenAirports">
+        <label for="hiddenAirports">Show hidden airports and their local times</label>
+      </div>
+      <p class="muted">Aircraft pages already open change when you reload them.</p>
     </div>
     </div>
   </div>`;
@@ -1162,6 +1228,11 @@ function filterColours() {
     $('defaultAirportColor').value = cfg.defaultAirportColor;
     $('defaultAirportColor').addEventListener('input', e => { cfg.defaultAirportColor = e.target.value; saveConfig(); });
 
+    for (const [id, key] of [['flightStatus', STATUS_KEY], ['hiddenAirports', AIRPORTS_KEY]]) {
+      $(id).checked = isOn(key);
+      $(id).addEventListener('change', e => localStorage.setItem(key, e.target.checked ? '1' : '0'));
+    }
+
     $('addClaim').addEventListener('click', addClaim);
     $('clearClaims').addEventListener('click', () => { cfg.claimedAirports = []; saveConfig(); locateAirports(); renderClaimed(); });
 
@@ -1187,6 +1258,7 @@ function filterColours() {
         panel.scrollTop = 0; // the new tab starts at its top, not at the old tab's scroll position
         $('tab-filters').hidden  = btn.dataset.tab !== 'filters';
         $('tab-airports').hidden = btn.dataset.tab !== 'airports';
+        $('tab-history').hidden  = btn.dataset.tab !== 'history';
         const to = body.offsetHeight;
         if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         body.style.height = from + 'px';
@@ -1236,12 +1308,17 @@ if (typeof document === "undefined") {
     { identification: { id: "b2" }, status: s("y") },
     { identification: { id: "b2" }, status: s("z") },
   ]);
-  assert.equal(by.a1.text, "Landed 10:00");
+  assert.equal(by.a1.status.text, "Landed 10:00");
   assert.equal(by.b2, null, "an id seen three times still matches nothing");
   assert.ok(!("" in by), "an empty id is never a key");
   const two = index([{ identification: { id: "c3" }, status: s("Landed") }], index([{ identification: { id: "a1" }, status: s("x") }]));
   assert.ok("a1" in two && "c3" in two, "a later page adds to the earlier ones");
   assert.equal(index([{ identification: { id: "a1" }, status: s("y") }], index([{ identification: { id: "a1" }, status: s("x") }])).a1, null, "an id repeated across pages matches nothing");
+  const olh = pageAirport({ id: 7875, name: "Old Harbor Sea Plane Base", code: { iata: "OLH", icao: null },
+    position: { country: { name: "United States", id: 236 }, region: { city: "Old Harbor" } }, timezone: { name: "America/Anchorage" } });
+  assert.deepEqual([olh.city, olh.iata, olh.icao, olh.countryName, olh.timezone], ["Old Harbor", "OLH", null, "United States", "America/Anchorage"]);
+  assert.equal(olh.slug, null, "no link to a page that does not exist");
+  assert.equal(pageAirport({ id: 1, name: "x", timezone: { name: "" } }).timezone, null, "an empty time zone would break FR24's table");
   assert.equal(token("a=1; _frPl=abc.def; b=2"), "abc.def");
   assert.equal(token("_frPl=x"), "x");
   assert.equal(token("my_frPl=no; b=2"), "", "only the _frPl cookie itself");
@@ -1279,8 +1356,10 @@ if (typeof document === "undefined") {
   new MutationObserver(syncDark).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   // shortcut: picked once per page load; FR24 loads the map and /data/ pages as separate pages today.
   const start = () => {
+    fill = { status: isOn(STATUS_KEY), airports: isOn(AIRPORTS_KEY) };
     let timer;
     new MutationObserver(() => {
+      fillAirports(); // not after the wait: FR24 refreshes its flights every minute, and the dash would flash up
       clearTimeout(timer);
       timer = setTimeout(apply, 300);
     }).observe(document.body, { childList: true, subtree: true });

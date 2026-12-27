@@ -3,7 +3,7 @@
 One userscript with two helpers for [Flightradar24](https://www.flightradar24.com):
 
 - **[Filter Colours](#filter-colours)**: on the map, colour-codes aircraft by your FR24 filters and marks the airports in them, so you can see which filter an aircraft belongs to without turning filters on one at a time.
-- **[Flight Status](#flight-status)**: on aircraft history pages, fills in and colours the Status column, with an optional dark page.
+- **[Flight Status](#flight-status)**: on aircraft history pages, fills in and colours the Status column and shows [hidden airports](#hidden-airports), with an optional dark page.
 
 Both are display-only: they never create, change or delete anything on FR24. Besides reading the page, they make read-only requests to FR24's filter and airline lists (to keep up with changes you make in FR24) and, on aircraft history pages, to its flight list.
 
@@ -92,16 +92,31 @@ Every status pill is coloured by its status:
 | Diverted, Canceled | red |
 | Unknown | grey |
 
+### Hidden airports
+
+FR24 leaves some airports off its map, such as Old Harbor's seaplane base (OLH) in Alaska. The redesigned page shows a dash for them under From and To. It also gives that end of the flight in UTC, even with FR24's times set to Local, because it doesn't know the airport's time zone.
+
+FR24's flight list still names these airports, so the script puts them back into the page: flag, city and codes, with departure, arrival and landing times in the airport's local time. They look like the other airports but are plain text, because FR24 has no page for them to link to. This works in the table and in the cards of the narrow (phone-width) layout.
+
+### Switching either off
+
+Statuses and hidden airports are both on by default. To switch either off, open the settings panel on the map (the **raven button**, see [Setup](#setup)) and go to the **Flight history** tab. Aircraft pages that are already open change when you reload them.
+
+- With statuses off, the Status column stays as FR24 draws it, colours included.
+- With hidden airports off, the times at those airports go back to UTC too.
+- With both off, the script doesn't ask FR24's flight list at all.
+
 ### Dark page
 
 A **Dark** button next to FR24's Settings and Share buttons switches the aircraft history page to FR24's own dark theme, which ships with the site but is never turned on. It is off until you press it; the browser remembers your choice for every aircraft page, and **Light** switches back.
 
 ### Limits
 
-- Logged out, FR24 answers only the last 7 days of flights. Logged in, the script sends your FR24 login with the call, so it reaches as far back as your account can see. Rows older than that keep the page's own status.
+- Logged out, FR24 answers only the last 7 days of flights. Logged in, the script sends your FR24 login with the call, so it reaches as far back as your account can see. Rows older than that keep the page's own status and airports.
 - Flights are asked for 100 at a time, further back as older rows come into view, up to 10 asks a page view (some 900 flights back).
-- Flights that have not flown yet often have no flight id, so they keep the page's own status.
-- The narrow (phone-width) layout is left as it is.
+- Flights that have not flown yet often have no flight id, so they keep the page's own status and airports.
+- A dash stays where FR24's flight list has no airport either.
+- In the narrow (phone-width) layout, statuses are left as FR24 draws them.
 
 ---
 
